@@ -143,11 +143,11 @@ export default function FileUpload({
       )}
 
       {preview ? (
-        <div className="relative">
+        <div className="relative group animate-scale-up">
           {type === "video" || preview.includes("video") ? (
             <video
               src={preview}
-              className="w-full h-64 object-cover rounded-lg border border-border"
+              className="w-full h-64 object-cover rounded-xl border-2 border-border shadow-lg"
               controls
             />
           ) : (
@@ -156,14 +156,15 @@ export default function FileUpload({
               alt="Preview"
               width={800}
               height={256}
-              className="w-full h-64 object-cover rounded-lg border border-border"
+              className="w-full h-64 object-cover rounded-xl border-2 border-border shadow-lg"
               unoptimized
             />
           )}
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 rounded-xl transition-all duration-300"></div>
           <button
             type="button"
             onClick={clearFile}
-            className="absolute top-2 right-2 p-2 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors"
+            className="absolute top-3 right-3 p-2.5 bg-red-500 text-white rounded-full hover:bg-red-600 hover:scale-110 transition-all duration-300 shadow-lg opacity-0 group-hover:opacity-100"
             aria-label="Remove file"
           >
             <X size={20} />
@@ -171,10 +172,10 @@ export default function FileUpload({
         </div>
       ) : (
         <div
-          className={`relative border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
+          className={`relative border-2 border-dashed rounded-xl p-8 text-center transition-all duration-300 ${
             dragActive
-              ? "border-primary bg-primary/5"
-              : "border-gray-300 hover:border-primary"
+              ? "border-primary bg-primary/10 scale-105 shadow-lg"
+              : "border-gray-300 hover:border-primary hover:bg-gray-50 hover:shadow-md"
           }`}
           onDragEnter={handleDrag}
           onDragLeave={handleDrag}
@@ -189,27 +190,45 @@ export default function FileUpload({
             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer disabled:cursor-not-allowed"
           />
 
-          <div className="flex flex-col items-center justify-center space-y-3">
+          <div className="flex flex-col items-center justify-center space-y-4">
             {uploading ? (
               <>
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-                <p className="text-sm text-gray-600">Uploading...</p>
+                <div className="relative">
+                  <div className="animate-spin rounded-full h-16 w-16 border-4 border-gray-200 border-t-primary"></div>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <Upload size={24} className="text-primary animate-pulse" />
+                  </div>
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-gray-700 animate-pulse">
+                    Uploading...
+                  </p>
+                  <p className="text-xs text-gray-500 mt-1">Please wait</p>
+                </div>
               </>
             ) : (
               <>
-                {type === "image" ? (
-                  <ImageIcon size={48} className="text-gray-400" />
-                ) : type === "video" ? (
-                  <Video size={48} className="text-gray-400" />
-                ) : (
-                  <Upload size={48} className="text-gray-400" />
-                )}
+                <div
+                  className={`icon-hover ${dragActive ? "animate-float" : ""}`}
+                >
+                  {type === "image" ? (
+                    <ImageIcon size={48} className="text-primary" />
+                  ) : type === "video" ? (
+                    <Video size={48} className="text-primary" />
+                  ) : (
+                    <Upload size={48} className="text-primary" />
+                  )}
+                </div>
                 <div>
                   <p className="text-sm font-medium text-gray-700">
-                    Drop your file here, or{" "}
-                    <span className="text-primary">browse</span>
+                    <span className="hidden sm:inline">
+                      Drop your file here, or{" "}
+                    </span>
+                    <span className="text-primary font-bold cursor-pointer hover:underline">
+                      browse
+                    </span>
                   </p>
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-gray-500 mt-2">
                     Max size: {maxSize}MB
                   </p>
                 </div>

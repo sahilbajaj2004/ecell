@@ -63,27 +63,37 @@ export default function Home() {
   return (
     <div>
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-primary to-primary-light text-white py-20 md:py-32">
+      <section className="bg-gradient-to-br from-primary to-primary-light text-white py-20 md:py-32 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-balance">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-balance animate-fade-in">
               Foster Innovation & Entrepreneurship
             </h1>
-            <p className="text-lg md:text-xl text-gray-100 mb-8 max-w-2xl mx-auto text-balance">
+            <p
+              className="text-lg md:text-xl text-gray-100 mb-8 max-w-2xl mx-auto text-balance animate-fade-in"
+              style={{ animationDelay: "0.2s" }}
+            >
               Join our vibrant community of innovators, entrepreneurs, and
               changemakers. Build your startup, learn from experts, and
               transform your ideas into reality.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div
+              className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in"
+              style={{ animationDelay: "0.4s" }}
+            >
               <Link
                 href="/events"
-                className="px-8 py-3 bg-accent text-primary font-bold rounded-lg hover:bg-accent-light transition-colors inline-flex items-center justify-center gap-2"
+                className="btn-interactive px-8 py-3 bg-accent text-primary font-bold rounded-lg hover:bg-accent-light transition-all inline-flex items-center justify-center gap-2 shadow-lg"
               >
-                Explore Events <ArrowRight size={20} />
+                Explore Events{" "}
+                <ArrowRight
+                  size={20}
+                  className="transition-transform group-hover:translate-x-1"
+                />
               </Link>
               <Link
                 href="/about"
-                className="px-8 py-3 bg-white text-[#0f172a] font-bold rounded-lg hover:bg-gray-100 transition-colors"
+                className="btn-interactive px-8 py-3 bg-white text-[#0f172a] font-bold rounded-lg hover:bg-gray-100 transition-all shadow-lg"
               >
                 Learn More
               </Link>
@@ -95,7 +105,7 @@ export default function Home() {
       {/* Features Section */}
       <section className="py-16 md:py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-balance">
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-balance animate-fade-in">
             Why Join E-Cell?
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-[#0f172a]">
@@ -123,11 +133,16 @@ export default function Home() {
               return (
                 <div
                   key={index}
-                  className="p-8 bg-white border border-border rounded-lg hover:shadow-lg transition-shadow"
+                  className="group p-8 bg-white border border-border rounded-lg card-hover cursor-pointer animate-scale-up"
+                  style={{ animationDelay: `${index * 0.1}s` }}
                 >
-                  <Icon className="w-12 h-12 text-primary mb-4" />
-                  <h3 className="text-xl font-bold mb-3">{feature.title}</h3>
-                  <p className="text-muted">{feature.description}</p>
+                  <Icon className="w-12 h-12 text-primary mb-4 icon-hover" />
+                  <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors">
+                    {feature.title}
+                  </h3>
+                  <p className="text-muted leading-relaxed">
+                    {feature.description}
+                  </p>
                 </div>
               );
             })}
@@ -138,46 +153,53 @@ export default function Home() {
       {/* Upcoming Events */}
       <section className="py-16 md:py-24 bg-gray-50 text-[#0f172a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center mb-12">
+          <div className="flex justify-between items-center mb-12 animate-fade-in">
             <h2 className="text-3xl md:text-4xl font-bold text-balance">
               Upcoming Events
             </h2>
             <Link
               href="/events"
-              className="text-primary hover:text-primary-light font-bold flex items-center gap-2"
+              className="group text-primary hover:text-primary-light font-bold flex items-center gap-2 transition-all"
             >
-              View All <ArrowRight size={20} />
+              View All{" "}
+              <ArrowRight
+                size={20}
+                className="group-hover:translate-x-1 transition-transform"
+              />
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {events.length > 0 ? (
-              events.map((event) => (
+              events.map((event, index) => (
                 <div
                   key={event._id}
-                  className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow"
+                  className="group bg-white rounded-lg overflow-hidden shadow-md card-hover animate-scale-up"
+                  style={{ animationDelay: `${index * 0.15}s` }}
                 >
                   {event.image && (
-                    <div className="w-full h-48 relative">
+                    <div className="w-full h-48 relative image-zoom-container">
                       <Image
                         src={event.image || "/placeholder.svg"}
                         alt={event.title}
                         fill
-                        className="object-cover"
+                        className="object-cover image-zoom"
                       />
                     </div>
                   )}
                   <div className="p-6">
-                    <h3 className="text-xl font-bold mb-2">{event.title}</h3>
-                    <p className="text-muted text-sm mb-4">
+                    <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
+                      {event.title}
+                    </h3>
+                    <p className="text-muted text-sm mb-4 line-clamp-3">
                       {event.description}
                     </p>
-                    <div className="flex justify-between items-center">
+                    <div className="flex justify-between items-center pt-4 border-t border-gray-100">
                       <span className="text-sm text-primary font-bold">
                         {new Date(event.date).toLocaleDateString()}
                       </span>
                       <Link
                         href={`/events/${event._id}`}
-                        className="text-accent hover:text-accent-light font-bold"
+                        className="text-accent hover:text-accent-light font-bold inline-flex items-center gap-1 group-hover:gap-2 transition-all"
                       >
                         Learn More →
                       </Link>
@@ -186,9 +208,10 @@ export default function Home() {
                 </div>
               ))
             ) : (
-              <p className="text-muted col-span-full text-center py-8">
-                No upcoming events
-              </p>
+              <div className="col-span-full text-center py-12 animate-fade-in">
+                <Rocket className="w-16 h-16 text-gray-300 mx-auto mb-4 animate-float" />
+                <p className="text-muted text-lg">No upcoming events</p>
+              </div>
             )}
           </div>
         </div>
@@ -197,16 +220,20 @@ export default function Home() {
       {/* CTA Section */}
       <section className="py-16 md:py-24 bg-primary text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-balance">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 text-balance animate-fade-in">
             Ready to Start Your Entrepreneurial Journey?
           </h2>
-          <p className="text-lg text-gray-100 mb-8 text-balance">
+          <p
+            className="text-lg text-gray-100 mb-8 text-balance animate-fade-in"
+            style={{ animationDelay: "0.2s" }}
+          >
             Join hundreds of students building the future. Connect with mentors,
             access resources, and bring your ideas to life.
           </p>
           <Link
             href="/events"
-            className="px-8 py-3 bg-accent text-primary font-bold rounded-lg hover:bg-accent-light transition-colors inline-block"
+            className="btn-interactive px-10 py-4 bg-accent text-primary font-bold rounded-lg hover:bg-accent-light transition-all inline-block animate-fade-in shadow-xl"
+            style={{ animationDelay: "0.4s" }}
           >
             Get Started Today
           </Link>
