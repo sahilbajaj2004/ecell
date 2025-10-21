@@ -8,7 +8,15 @@ const router = express.Router();
 // Get all media
 router.get('/', async (req, res) => {
     try {
-        const media = await Media.find().sort({ createdAt: -1 });
+        const { type } = req.query;
+
+        // Build query filter
+        const filter = {};
+        if (type && (type === 'photo' || type === 'video')) {
+            filter.type = type;
+        }
+
+        const media = await Media.find(filter).sort({ createdAt: -1 });
         res.json(media);
     } catch (error) {
         res.status(500).json({ message: error.message });

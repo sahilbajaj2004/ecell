@@ -54,7 +54,7 @@ const storage = multer.diskStorage({
 // File filter for images and videos
 const fileFilter = (req, file, cb) => {
     // Allowed file types
-    const allowedImageTypes = /jpeg|jpg|png|gif|webp/;
+    const allowedImageTypes = /jpeg|jpg|png|gif|webp|svg/;
     const allowedVideoTypes = /mp4|avi|mov|wmv|flv|mkv|webm/;
 
     const extname = path.extname(file.originalname).toLowerCase();
@@ -70,7 +70,7 @@ const fileFilter = (req, file, cb) => {
         return cb(null, true);
     }
 
-    cb(new Error('Only image and video files are allowed!'));
+    cb(new Error('Only image and video files are allowed! Supported formats: JPEG, JPG, PNG, GIF, WEBP, SVG, MP4, AVI, MOV, WMV, FLV, MKV, WEBM'));
 };
 
 // Create multer upload instance

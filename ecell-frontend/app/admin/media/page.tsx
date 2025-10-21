@@ -20,6 +20,7 @@ export default function AdminMedia() {
   const [media, setMedia] = useState<Media[]>([]);
   const [loading, setLoading] = useState(true);
   const [showUploadForm, setShowUploadForm] = useState(false);
+  const [activeTab, setActiveTab] = useState<"all" | "photo" | "video">("all");
 
   useEffect(() => {
     fetchMedia();
@@ -55,6 +56,16 @@ export default function AdminMedia() {
     }
   };
 
+  // Filter media based on active tab
+  const filteredMedia =
+    activeTab === "all"
+      ? media
+      : media.filter((item) => item.type === activeTab);
+
+  // Count stats
+  const photoCount = media.filter((item) => item.type === "photo").length;
+  const videoCount = media.filter((item) => item.type === "video").length;
+
   return (
     <div className="p-8">
       <div className="flex justify-between items-center mb-8">
@@ -76,11 +87,56 @@ export default function AdminMedia() {
         />
       )}
 
+      {/* Tabs for filtering */}
+      <div className="mb-6">
+        <div className="flex gap-2 border-b border-gray-200">
+          <button
+            onClick={() => setActiveTab("all")}
+            className={`px-6 py-3 font-semibold transition-colors relative ${
+              activeTab === "all"
+                ? "text-primary border-b-2 border-primary"
+                : "text-gray-600 hover:text-gray-900"
+            }`}
+          >
+            All Media
+            <span className="ml-2 text-sm bg-gray-100 px-2 py-0.5 rounded-full">
+              {media.length}
+            </span>
+          </button>
+          <button
+            onClick={() => setActiveTab("photo")}
+            className={`px-6 py-3 font-semibold transition-colors relative ${
+              activeTab === "photo"
+                ? "text-primary border-b-2 border-primary"
+                : "text-gray-600 hover:text-gray-900"
+            }`}
+          >
+            Photos
+            <span className="ml-2 text-sm bg-gray-100 px-2 py-0.5 rounded-full">
+              {photoCount}
+            </span>
+          </button>
+          <button
+            onClick={() => setActiveTab("video")}
+            className={`px-6 py-3 font-semibold transition-colors relative ${
+              activeTab === "video"
+                ? "text-primary border-b-2 border-primary"
+                : "text-gray-600 hover:text-gray-900"
+            }`}
+          >
+            Videos
+            <span className="ml-2 text-sm bg-gray-100 px-2 py-0.5 rounded-full">
+              {videoCount}
+            </span>
+          </button>
+        </div>
+      </div>
+
       {loading ? (
         <p className="text-muted">Loading...</p>
-      ) : media.length > 0 ? (
+      ) : filteredMedia.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {media.map((item) => (
+          {filteredMedia.map((item) => (
             <div
               key={item._id}
               className="bg-white rounded-lg shadow overflow-hidden"
@@ -139,7 +195,26 @@ export default function AdminMedia() {
           ))}
         </div>
       ) : (
-        <p className="text-muted text-center py-8">No media uploaded</p>
+        <div className="text-center py-12">
+          <p className="text-muted text-lg">
+            {activeTab === "all"
+              ? "No media uploaded yet"
+              : activeTab === "photo"
+              ? "No photos uploaded yet"
+              : "No videos uploaded yet"}
+          </p>
+          <button
+            onClick={() => setShowUploadForm(true)}
+            className="mt-4 px-6 py-2 bg-primary text-[#0f172a] rounded-lg hover:bg-primary-light transition-colors"
+          >
+            Upload{" "}
+            {activeTab === "all"
+              ? "Media"
+              : activeTab === "photo"
+              ? "Photo"
+              : "Video"}
+          </button>
+        </div>
       )}
     </div>
   );

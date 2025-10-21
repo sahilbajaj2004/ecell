@@ -25,6 +25,7 @@ export default function AdminLayout({
     // Skip authentication check for public pages
     if (isPublicPage) {
       setLoading(false);
+      setIsAuthenticated(false);
       return;
     }
 
@@ -32,14 +33,17 @@ export default function AdminLayout({
       const token = localStorage.getItem("adminToken");
 
       if (!token) {
-        router.push("/admin/login");
+        setIsAuthenticated(false);
         setLoading(false);
+        router.push("/admin/login");
         return;
       }
 
       // Verify token with backend
       try {
-        const response = await fetch("http://localhost:5000/api/auth/verify", {
+        const apiUrl =
+          process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+        const response = await fetch(`${apiUrl}/auth/verify`, {
           method: "GET",
           headers: {
             Authorization: `Bearer ${token}`,
@@ -48,26 +52,31 @@ export default function AdminLayout({
 
         if (response.ok) {
           const data = await response.json();
-          if (data.role === "admin") {
+          if (data.valid && data.role === "admin") {
             setIsAuthenticated(true);
+            setLoading(false);
           } else {
             localStorage.removeItem("adminToken");
             localStorage.removeItem("adminUser");
+            setIsAuthenticated(false);
+            setLoading(false);
             router.push("/admin/login");
           }
         } else {
           // Token is invalid
           localStorage.removeItem("adminToken");
           localStorage.removeItem("adminUser");
+          setIsAuthenticated(false);
+          setLoading(false);
           router.push("/admin/login");
         }
       } catch (error) {
         console.error("Auth verification failed:", error);
         localStorage.removeItem("adminToken");
         localStorage.removeItem("adminUser");
-        router.push("/admin/login");
-      } finally {
+        setIsAuthenticated(false);
         setLoading(false);
+        router.push("/admin/login");
       }
     };
 
@@ -76,8 +85,11 @@ export default function AdminLayout({
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen">
-        Loading...
+      <div className="flex items-center justify-center h-screen bg-gray-100">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-gray-600">Verifying authentication...</p>
+        </div>
       </div>
     );
   }
@@ -87,8 +99,15 @@ export default function AdminLayout({
     return <>{children}</>;
   }
 
+  // Block access if not authenticated
   if (!isAuthenticated) {
-    return null;
+    return (
+      <div className="flex items-center justify-center h-screen bg-gray-100">
+        <div className="text-center">
+          <p className="text-gray-600">Redirecting to login...</p>
+        </div>
+      </div>
+    );
   }
 
   return (

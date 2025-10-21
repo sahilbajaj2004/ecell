@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Upload, X, Image as ImageIcon, Video } from "lucide-react";
+import Image from "next/image";
 
 interface FileUploadProps {
   accept?: string;
@@ -65,7 +66,11 @@ export default function FileUpload({
       }
 
       const token = localStorage.getItem("adminToken");
-      const response = await fetch("http://localhost:5000/api/upload/single", {
+      const API_BASE_URL =
+        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+      const baseUrl = API_BASE_URL.replace(/\/api$/, ""); // Remove /api if present
+
+      const response = await fetch(`${API_BASE_URL}/upload/single`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -79,7 +84,7 @@ export default function FileUpload({
       }
 
       const data = await response.json();
-      const fileUrl = `http://localhost:5000${data.file.url}`;
+      const fileUrl = `${baseUrl}${data.file.url}`;
       onUploadComplete(fileUrl);
     } catch (err) {
       const errorMessage =
@@ -146,10 +151,13 @@ export default function FileUpload({
               controls
             />
           ) : (
-            <img
+            <Image
               src={preview}
               alt="Preview"
+              width={800}
+              height={256}
               className="w-full h-64 object-cover rounded-lg border border-border"
+              unoptimized
             />
           )}
           <button
