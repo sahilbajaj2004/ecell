@@ -28,14 +28,51 @@ export default function AdminLayout({
       return;
     }
 
-    const token = localStorage.getItem("adminToken");
-    if (!token) {
-      router.push("/admin/login");
-    } else {
-      setIsAuthenticated(true);
-    }
-    setLoading(false);
-  }, [router, isPublicPage]);
+    const verifyAuth = async () => {
+      const token = localStorage.getItem("adminToken");
+
+      if (!token) {
+        router.push("/admin/login");
+        setLoading(false);
+        return;
+      }
+
+      // Verify token with backend
+      try {
+        const response = await fetch("http://localhost:5000/api/auth/verify", {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          if (data.role === "admin") {
+            setIsAuthenticated(true);
+          } else {
+            localStorage.removeItem("adminToken");
+            localStorage.removeItem("adminUser");
+            router.push("/admin/login");
+          }
+        } else {
+          // Token is invalid
+          localStorage.removeItem("adminToken");
+          localStorage.removeItem("adminUser");
+          router.push("/admin/login");
+        }
+      } catch (error) {
+        console.error("Auth verification failed:", error);
+        localStorage.removeItem("adminToken");
+        localStorage.removeItem("adminUser");
+        router.push("/admin/login");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    verifyAuth();
+  }, [router, isPublicPage, pathname]);
 
   if (loading) {
     return (

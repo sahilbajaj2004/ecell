@@ -139,6 +139,7 @@ export default function NewBlog() {
             currentFile={formData.image}
             label="Blog Cover Image (Optional)"
             type="image"
+            uploadType="blog"
           />
         </div>
 

@@ -246,6 +246,7 @@ function UploadForm({ onSuccess }: { onSuccess: () => void }) {
           currentFile={formData.url}
           label={`Upload ${formData.type === "photo" ? "Photo" : "Video"}`}
           type={formData.type === "photo" ? "image" : "video"}
+          uploadType={formData.type === "photo" ? "media-photo" : "media-video"}
         />
 
         {formData.type === "video" && formData.url && (
@@ -258,6 +259,7 @@ function UploadForm({ onSuccess }: { onSuccess: () => void }) {
             currentFile={formData.thumbnail}
             label="Upload Video Thumbnail (Optional)"
             type="image"
+            uploadType="media-photo"
           />
         )}
 

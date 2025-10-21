@@ -2,7 +2,7 @@
 
 import type React from "react";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { LogIn } from "lucide-react";
 
@@ -12,6 +12,36 @@ export default function AdminLogin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  // Check if already logged in
+  useEffect(() => {
+    const checkAuth = async () => {
+      const token = localStorage.getItem("adminToken");
+      if (token) {
+        try {
+          const response = await fetch(
+            "http://localhost:5000/api/auth/verify",
+            {
+              headers: {
+                Authorization: `Bearer ${token}`,
+              },
+            }
+          );
+
+          if (response.ok) {
+            // Already logged in, redirect to dashboard
+            router.push("/admin/dashboard");
+          }
+        } catch (error) {
+          // Token is invalid, remove it
+          localStorage.removeItem("adminToken");
+          localStorage.removeItem("adminUser");
+        }
+      }
+    };
+
+    checkAuth();
+  }, [router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -97,18 +127,18 @@ export default function AdminLogin() {
             <div className="">
               <label className="block text-sm font-medium mb-2">Password</label>
               <input
-              type="text"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••"
-              className="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2"
-              style={
-                {
-                border: "1px solid #0f172a",
-                "--tw-ring-color": "#3b82f6",
-                } as React.CSSProperties
-              }
-              required
+                type="text"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2"
+                style={
+                  {
+                    border: "1px solid #0f172a",
+                    "--tw-ring-color": "#3b82f6",
+                  } as React.CSSProperties
+                }
+                required
               />
             </div>
 

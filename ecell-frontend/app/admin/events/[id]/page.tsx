@@ -161,6 +161,7 @@ export default function EditEvent() {
             currentFile={formData.image}
             label="Event Cover Image (Optional)"
             type="image"
+            uploadType="event"
           />
         </div>
 

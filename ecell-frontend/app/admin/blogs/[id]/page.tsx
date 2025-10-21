@@ -170,6 +170,7 @@ export default function EditBlog() {
             currentFile={formData.image}
             label="Blog Cover Image (Optional)"
             type="image"
+            uploadType="blog"
           />
         </div>
 

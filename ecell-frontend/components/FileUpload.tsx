@@ -10,6 +10,7 @@ interface FileUploadProps {
   currentFile?: string;
   label?: string;
   type?: "image" | "video" | "any";
+  uploadType?: "blog" | "event" | "media-photo" | "media-video";
 }
 
 export default function FileUpload({
@@ -19,6 +20,7 @@ export default function FileUpload({
   currentFile,
   label = "Upload File",
   type = "any",
+  uploadType,
 }: FileUploadProps) {
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState<string>(currentFile || "");
@@ -57,6 +59,11 @@ export default function FileUpload({
       const formData = new FormData();
       formData.append("file", file);
 
+      // Add uploadType if provided
+      if (uploadType) {
+        formData.append("uploadType", uploadType);
+      }
+
       const token = localStorage.getItem("adminToken");
       const response = await fetch("http://localhost:5000/api/upload/single", {
         method: "POST",
@@ -67,14 +74,19 @@ export default function FileUpload({
       });
 
       if (!response.ok) {
-        throw new Error("Upload failed");
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Upload failed");
       }
 
       const data = await response.json();
       const fileUrl = `http://localhost:5000${data.file.url}`;
       onUploadComplete(fileUrl);
     } catch (err) {
-      setError("Failed to upload file. Please try again.");
+      const errorMessage =
+        err instanceof Error
+          ? err.message
+          : "Failed to upload file. Please try again.";
+      setError(errorMessage);
       setPreview("");
       console.error("Upload error:", err);
     } finally {

@@ -22,14 +22,22 @@ const storage = multer.diskStorage({
     destination: function (req, file, cb) {
         let uploadPath = uploadDir;
 
-        // Determine upload path based on the route or field
-        if (req.baseUrl.includes('/blogs')) {
+        // Determine upload path based on the uploadType parameter
+        const uploadType = req.body.uploadType || req.query.uploadType;
+
+        if (uploadType === 'blog') {
             uploadPath = path.join(uploadDir, 'blogs');
-        } else if (req.baseUrl.includes('/events')) {
+        } else if (uploadType === 'event') {
             uploadPath = path.join(uploadDir, 'events');
-        } else if (req.baseUrl.includes('/media')) {
-            const mediaType = req.body.type || 'photos';
-            uploadPath = path.join(uploadDir, 'media', mediaType === 'video' ? 'videos' : 'photos');
+        } else if (uploadType === 'media-photo') {
+            uploadPath = path.join(uploadDir, 'media', 'photos');
+        } else if (uploadType === 'media-video') {
+            uploadPath = path.join(uploadDir, 'media', 'videos');
+        }
+
+        // Ensure directory exists
+        if (!fs.existsSync(uploadPath)) {
+            fs.mkdirSync(uploadPath, { recursive: true });
         }
 
         cb(null, uploadPath);

@@ -86,6 +86,47 @@ router.get('/me', auth, async (req, res) => {
     }
 });
 
+// Verify Token - Check if user is authenticated and has admin role
+router.get('/verify', async (req, res) => {
+    try {
+        const token = req.headers.authorization?.split(' ')[1];
+
+        if (!token) {
+            return res.status(401).json({
+                valid: false,
+                message: 'No token provided'
+            });
+        }
+
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        // Check if user still exists and has admin role
+        const user = await User.findById(decoded.id);
+        if (!user || user.role !== 'admin') {
+            return res.status(403).json({
+                valid: false,
+                message: 'Access denied'
+            });
+        }
+
+        res.json({
+            valid: true,
+            role: user.role,
+            user: {
+                id: user._id,
+                name: user.name,
+                email: user.email,
+                role: user.role
+            }
+        });
+    } catch (error) {
+        res.status(401).json({
+            valid: false,
+            message: 'Invalid or expired token'
+        });
+    }
+});
+
 // Change Password
 router.post('/change-password', auth, async (req, res) => {
     try {

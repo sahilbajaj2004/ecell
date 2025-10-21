@@ -11,8 +11,10 @@ router.post('/single', adminAuth, upload.single('file'), (req, res) => {
             return res.status(400).json({ message: 'No file uploaded' });
         }
 
-        // Return the file URL
-        const fileUrl = `/uploads/${req.file.filename}`;
+        // Get the relative path from uploads directory
+        const uploadsIndex = req.file.path.indexOf('uploads');
+        const relativePath = req.file.path.substring(uploadsIndex).replace(/\\/g, '/');
+        const fileUrl = `/${relativePath}`;
 
         res.json({
             success: true,
