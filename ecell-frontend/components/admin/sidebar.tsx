@@ -7,6 +7,7 @@ import {
   FileText,
   Calendar,
   ImageIcon,
+  Settings,
   LogOut,
 } from "lucide-react";
 import { useState } from "react";
@@ -20,6 +21,7 @@ export default function AdminSidebar() {
     { href: "/admin/blogs", icon: FileText, label: "Blogs" },
     { href: "/admin/events", icon: Calendar, label: "Events" },
     { href: "/admin/media", icon: ImageIcon, label: "Media" },
+    { href: "/admin/settings", icon: Settings, label: "Settings" },
   ];
 
   const handleLogout = () => {

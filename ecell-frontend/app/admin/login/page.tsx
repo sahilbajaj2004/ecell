@@ -82,7 +82,7 @@ export default function AdminLogin() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@ecell.com"
+                placeholder="Email"
                 className="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2"
                 style={
                   {
@@ -97,18 +97,18 @@ export default function AdminLogin() {
             <div className="">
               <label className="block text-sm font-medium mb-2">Password</label>
               <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2"
-                style={
-                  {
-                    border: "1px solid #0f172a",
-                    "--tw-ring-color": "#3b82f6",
-                  } as React.CSSProperties
-                }
-                required
+              type="text"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              className="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2"
+              style={
+                {
+                border: "1px solid #0f172a",
+                "--tw-ring-color": "#3b82f6",
+                } as React.CSSProperties
+              }
+              required
               />
             </div>
 

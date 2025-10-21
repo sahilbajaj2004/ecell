@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { FileText, Calendar, ImageIcon } from "lucide-react";
+import { FileText, Calendar, ImageIcon, Settings } from "lucide-react";
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState({
@@ -98,7 +98,7 @@ export default function AdminDashboard() {
       {/* Quick Actions */}
       <div className="bg-white rounded-lg shadow p-6">
         <h2 className="text-xl font-bold mb-4">Quick Actions</h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <Link
             href="/admin/blogs/new"
             className="p-4 rounded-lg hover:bg-gray-50 transition-colors text-center"
@@ -131,6 +131,17 @@ export default function AdminDashboard() {
               style={{ color: "#1e3a8a" }}
             />
             <p className="font-bold">Upload Media</p>
+          </Link>
+          <Link
+            href="/admin/settings"
+            className="p-4 rounded-lg hover:bg-gray-50 transition-colors text-center"
+            style={{ border: "1px solid #e5e7eb" }}
+          >
+            <Settings
+              className="w-8 h-8 mx-auto mb-2"
+              style={{ color: "#1e3a8a" }}
+            />
+            <p className="font-bold">Settings</p>
           </Link>
         </div>
       </div>
