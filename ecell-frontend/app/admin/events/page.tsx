@@ -52,10 +52,10 @@ export default function AdminEvents() {
   return (
     <div className="p-8">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Events</h1>
+        <h1 className="text-3xl font-bold text-[#0f172a]">Events</h1>
         <Link
           href="/admin/events/new"
-          className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-primary text-[#0f172a] rounded-lg hover:bg-primary-light transition-colors"
         >
           <Plus size={20} /> New Event
         </Link>
@@ -68,12 +68,16 @@ export default function AdminEvents() {
           <table className="w-full">
             <thead className="bg-gray-50 border-b border-border">
               <tr>
-                <th className="px-6 py-3 text-left text-sm font-bold">Title</th>
-                <th className="px-6 py-3 text-left text-sm font-bold">Date</th>
-                <th className="px-6 py-3 text-left text-sm font-bold">
+                <th className="px-6 py-3 text-left text-sm font-bold text-[#0f172a]">
+                  Title
+                </th>
+                <th className="px-6 py-3 text-left text-sm font-bold text-[#0f172a]">
+                  Date
+                </th>
+                <th className="px-6 py-3 text-left text-sm font-bold text-[#0f172a]">
                   Location
                 </th>
-                <th className="px-6 py-3 text-left text-sm font-bold">
+                <th className="px-6 py-3 text-left text-sm font-bold text-[#0f172a]">
                   Actions
                 </th>
               </tr>
@@ -84,11 +88,11 @@ export default function AdminEvents() {
                   key={event._id}
                   className="border-b border-border hover:bg-gray-50"
                 >
-                  <td className="px-6 py-4">{event.title}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-6 py-4 text-[#0f172a]">{event.title}</td>
+                  <td className="px-6 py-4 text-[#0f172a]">
                     {new Date(event.date).toLocaleDateString()}
                   </td>
-                  <td className="px-6 py-4">{event.location}</td>
+                  <td className="px-6 py-4 text-[#0f172a]">{event.location}</td>
                   <td className="px-6 py-4 flex gap-2">
                     <Link
                       href={`/admin/events/${event._id}`}

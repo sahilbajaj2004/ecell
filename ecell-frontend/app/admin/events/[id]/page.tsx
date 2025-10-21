@@ -4,6 +4,7 @@ import type React from "react";
 
 import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
+import FileUpload from "@/components/FileUpload";
 
 export default function EditEvent() {
   const router = useRouter();
@@ -151,13 +152,15 @@ export default function EditEvent() {
         </div>
 
         <div className="mb-6">
-          <label className="block text-sm font-bold mb-2">Image URL</label>
-          <input
-            type="url"
-            name="image"
-            value={formData.image}
-            onChange={handleChange}
-            className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+          <FileUpload
+            accept="image/*"
+            maxSize={10}
+            onUploadComplete={(url) =>
+              setFormData((prev) => ({ ...prev, image: url }))
+            }
+            currentFile={formData.image}
+            label="Event Cover Image (Optional)"
+            type="image"
           />
         </div>
 

@@ -5,6 +5,7 @@ import type React from "react";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Trash2, Plus, Upload } from "lucide-react";
+import FileUpload from "@/components/FileUpload";
 
 interface Media {
   _id: string;
@@ -60,7 +61,7 @@ export default function AdminMedia() {
         <h1 className="text-3xl font-bold">Media Management</h1>
         <button
           onClick={() => setShowUploadForm(!showUploadForm)}
-          className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-primary text-[#0f172a] rounded-lg hover:bg-primary-light transition-colors"
         >
           <Plus size={20} /> Upload Media
         </button>
@@ -91,11 +92,37 @@ export default function AdminMedia() {
                     alt={item.title}
                     fill
                     className="object-cover"
+                    unoptimized
                   />
                 </div>
               ) : (
-                <div className="w-full h-48 bg-gray-200 flex items-center justify-center">
-                  <span className="text-gray-500">Video</span>
+                <div className="w-full h-48 relative bg-gray-900">
+                  {item.thumbnail ? (
+                    <Image
+                      src={item.thumbnail}
+                      alt={item.title}
+                      fill
+                      className="object-cover"
+                      unoptimized
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+                      <span className="text-gray-500">
+                        Video (No Thumbnail)
+                      </span>
+                    </div>
+                  )}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-16 h-16 bg-black/50 rounded-full flex items-center justify-center backdrop-blur-sm">
+                      <svg
+                        className="w-8 h-8 text-white ml-1"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </div>
+                  </div>
                 </div>
               )}
               <div className="p-4">
@@ -121,7 +148,7 @@ export default function AdminMedia() {
 function UploadForm({ onSuccess }: { onSuccess: () => void }) {
   const [formData, setFormData] = useState({
     title: "",
-    type: "photo",
+    type: "photo" as "photo" | "video",
     url: "",
     thumbnail: "",
     category: "",
@@ -211,33 +238,27 @@ function UploadForm({ onSuccess }: { onSuccess: () => void }) {
           </div>
         </div>
 
-        <div>
-          <label className="block text-sm font-bold mb-2">Media URL</label>
-          <input
-            type="url"
-            name="url"
-            value={formData.url}
-            onChange={handleChange}
-            placeholder="https://example.com/media.jpg"
-            className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-            required
-          />
-        </div>
+        {/* File Upload Component */}
+        <FileUpload
+          accept={formData.type === "photo" ? "image/*" : "video/*"}
+          maxSize={formData.type === "photo" ? 10 : 100}
+          onUploadComplete={(url) => setFormData((prev) => ({ ...prev, url }))}
+          currentFile={formData.url}
+          label={`Upload ${formData.type === "photo" ? "Photo" : "Video"}`}
+          type={formData.type === "photo" ? "image" : "video"}
+        />
 
-        {formData.type === "video" && (
-          <div>
-            <label className="block text-sm font-bold mb-2">
-              Thumbnail URL
-            </label>
-            <input
-              type="url"
-              name="thumbnail"
-              value={formData.thumbnail}
-              onChange={handleChange}
-              placeholder="https://example.com/thumbnail.jpg"
-              className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-            />
-          </div>
+        {formData.type === "video" && formData.url && (
+          <FileUpload
+            accept="image/*"
+            maxSize={5}
+            onUploadComplete={(url) =>
+              setFormData((prev) => ({ ...prev, thumbnail: url }))
+            }
+            currentFile={formData.thumbnail}
+            label="Upload Video Thumbnail (Optional)"
+            type="image"
+          />
         )}
 
         <div>
@@ -255,7 +276,7 @@ function UploadForm({ onSuccess }: { onSuccess: () => void }) {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2 bg-primary text-white font-bold rounded-lg hover:bg-primary-light transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+          className="w-full py-2 bg-primary text-[#0f172a] font-bold rounded-lg hover:bg-primary-light transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
         >
           <Upload size={20} /> {loading ? "Uploading..." : "Upload Media"}
         </button>

@@ -66,8 +66,8 @@ export default function AdminDashboard() {
   return (
     <div className="p-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold">Dashboard</h1>
-        <p style={{ color: "#6b7280" }}>Welcome to E-Cell Admin Panel</p>
+        <h1 className="text-3xl font-bold text-[#0f172a]">Dashboard</h1>
+        <p className="text-[#6b7280]">Welcome to E-Cell Admin Panel</p>
       </div>
 
       {/* Stats Grid */}
@@ -78,10 +78,10 @@ export default function AdminDashboard() {
             <div key={index} className="bg-white rounded-lg shadow p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm" style={{ color: "#6b7280" }}>
-                    {card.label}
+                  <p className="text-sm text-[#6b7280]">{card.label}</p>
+                  <p className="text-3xl font-bold mt-2 text-[#0f172a]">
+                    {card.value}
                   </p>
-                  <p className="text-3xl font-bold mt-2">{card.value}</p>
                 </div>
                 <div
                   className="p-4 rounded-lg"
@@ -97,51 +97,35 @@ export default function AdminDashboard() {
 
       {/* Quick Actions */}
       <div className="bg-white rounded-lg shadow p-6">
-        <h2 className="text-xl font-bold mb-4">Quick Actions</h2>
+        <h2 className="text-xl font-bold mb-4 text-[#0f172a]">Quick Actions</h2>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <Link
             href="/admin/blogs/new"
-            className="p-4 rounded-lg hover:bg-gray-50 transition-colors text-center"
-            style={{ border: "1px solid #e5e7eb" }}
+            className="p-4 border border-[#e5e7eb] rounded-lg hover:bg-gray-50 transition-colors text-center"
           >
-            <FileText
-              className="w-8 h-8 mx-auto mb-2"
-              style={{ color: "#1e3a8a" }}
-            />
-            <p className="font-bold">Create Blog</p>
+            <FileText className="w-8 h-8 mx-auto mb-2 text-[#1e3a8a]" />
+            <p className="font-bold text-[#0f172a]">Create Blog</p>
           </Link>
           <Link
             href="/admin/events/new"
-            className="p-4 rounded-lg hover:bg-gray-50 transition-colors text-center"
-            style={{ border: "1px solid #e5e7eb" }}
+            className="p-4 border border-[#e5e7eb] rounded-lg hover:bg-gray-50 transition-colors text-center"
           >
-            <Calendar
-              className="w-8 h-8 mx-auto mb-2"
-              style={{ color: "#1e3a8a" }}
-            />
-            <p className="font-bold">Create Event</p>
+            <Calendar className="w-8 h-8 mx-auto mb-2 text-[#1e3a8a]" />
+            <p className="font-bold text-[#0f172a]">Create Event</p>
           </Link>
           <Link
             href="/admin/media"
-            className="p-4 rounded-lg hover:bg-gray-50 transition-colors text-center"
-            style={{ border: "1px solid #e5e7eb" }}
+            className="p-4 border border-[#e5e7eb] rounded-lg hover:bg-gray-50 transition-colors text-center"
           >
-            <ImageIcon
-              className="w-8 h-8 mx-auto mb-2"
-              style={{ color: "#1e3a8a" }}
-            />
-            <p className="font-bold">Upload Media</p>
+            <ImageIcon className="w-8 h-8 mx-auto mb-2 text-[#1e3a8a]" />
+            <p className="font-bold text-[#0f172a]">Upload Media</p>
           </Link>
           <Link
             href="/admin/settings"
-            className="p-4 rounded-lg hover:bg-gray-50 transition-colors text-center"
-            style={{ border: "1px solid #e5e7eb" }}
+            className="p-4 border border-[#e5e7eb] rounded-lg hover:bg-gray-50 transition-colors text-center"
           >
-            <Settings
-              className="w-8 h-8 mx-auto mb-2"
-              style={{ color: "#1e3a8a" }}
-            />
-            <p className="font-bold">Settings</p>
+            <Settings className="w-8 h-8 mx-auto mb-2 text-[#1e3a8a]" />
+            <p className="font-bold text-[#0f172a]">Settings</p>
           </Link>
         </div>
       </div>

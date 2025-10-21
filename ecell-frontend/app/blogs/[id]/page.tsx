@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import { useParams } from "next/navigation"
-import Link from "next/link"
-import { ArrowLeft, Calendar, User } from "lucide-react"
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import Link from "next/link";
+import { ArrowLeft, Calendar, User } from "lucide-react";
 
 export default function BlogDetail() {
-  const params = useParams()
-  const blogId = params.id as string
+  const params = useParams();
+  const blogId = params.id as string;
   interface Blog {
     title: string;
     image?: string;
@@ -18,38 +18,49 @@ export default function BlogDetail() {
     content: string;
     tags?: string[];
   }
-  
-  const [blog, setBlog] = useState<Blog | null>(null)
-  const [loading, setLoading] = useState(true)
+
+  const [blog, setBlog] = useState<Blog | null>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetchBlog()
-  }, [blogId])
+    const fetchBlog = async () => {
+      try {
+        const response = await fetch(
+          `http://localhost:5000/api/blogs/${blogId}`
+        );
+        const data = await response.json();
+        setBlog(data);
+      } catch (error) {
+        console.error("Error fetching blog:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
 
-  const fetchBlog = async () => {
-    try {
-      const response = await fetch(`http://localhost:5000/api/blogs/${blogId}`)
-      const data = await response.json()
-      setBlog(data)
-    } catch (error) {
-      console.error("Error fetching blog:", error)
-    } finally {
-      setLoading(false)
-    }
-  }
+    fetchBlog();
+  }, [blogId]);
 
-  if (loading) return <div className="text-center py-12">Loading...</div>
-  if (!blog) return <div className="text-center py-12">Blog not found</div>
+  if (loading)
+    return <div className="text-center py-12 text-[#0f172a]">Loading...</div>;
+  if (!blog)
+    return (
+      <div className="text-center py-12 text-[#0f172a]">Blog not found</div>
+    );
 
   return (
     <div>
       {/* Hero */}
       <section className="bg-primary text-white py-12 md:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Link href="/blogs" className="flex items-center gap-2 text-gray-200 hover:text-white mb-4">
+          <Link
+            href="/blogs"
+            className="flex items-center gap-2 text-gray-200 hover:text-white mb-4"
+          >
             <ArrowLeft size={20} /> Back to Blogs
           </Link>
-          <h1 className="text-3xl md:text-5xl font-bold text-balance">{blog.title}</h1>
+          <h1 className="text-3xl md:text-5xl font-bold text-balance">
+            {blog.title}
+          </h1>
         </div>
       </section>
 
@@ -78,13 +89,18 @@ export default function BlogDetail() {
           </div>
 
           <div className="prose prose-lg max-w-none mb-8">
-            <p className="text-lg leading-relaxed text-foreground whitespace-pre-wrap">{blog.content}</p>
+            <p className="text-lg leading-relaxed text-foreground whitespace-pre-wrap">
+              {blog.content}
+            </p>
           </div>
 
           {blog.tags && blog.tags.length > 0 && (
             <div className="flex flex-wrap gap-2 pt-8 border-t border-border">
               {blog.tags.map((tag: string) => (
-                <span key={tag} className="px-3 py-1 bg-primary text-white rounded-full text-sm">
+                <span
+                  key={tag}
+                  className="px-3 py-1 bg-primary text-white rounded-full text-sm"
+                >
                   {tag}
                 </span>
               ))}
@@ -106,5 +122,5 @@ export default function BlogDetail() {
         </div>
       </section>
     </div>
-  )
+  );
 }

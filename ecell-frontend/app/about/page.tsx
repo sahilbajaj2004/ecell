@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import Image from "next/image"
+import Image from "next/image";
 
 export default function About() {
   return (
@@ -42,21 +42,37 @@ export default function About() {
       </section>
 
       {/* Team */}
-      <section className="py-16 md:py-24 bg-gray-50 text-gray-900">
+      <section className="py-16 md:py-24 bg-gray-50 text-[#0f172a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-balance">
             Our Team
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
-              { name: "Founder & President", role: "Leadership", image: "/team/founder.jpg" },
-              { name: "Vice President", role: "Operations", image: "/team/vp.jpg" },
-              { name: "Event Manager", role: "Events", image: "/team/event-manager.jpg" },
-              { name: "Content Lead", role: "Communications", image: "/team/content-lead.jpg" },
+              {
+                name: "Founder & President",
+                role: "Leadership",
+                image: "/team/founder.jpg",
+              },
+              {
+                name: "Vice President",
+                role: "Operations",
+                image: "/team/vp.jpg",
+              },
+              {
+                name: "Event Manager",
+                role: "Events",
+                image: "/team/event-manager.jpg",
+              },
+              {
+                name: "Content Lead",
+                role: "Communications",
+                image: "/team/content-lead.jpg",
+              },
             ].map((member, index) => (
               <div key={index} className="text-center">
-                <Image 
-                  src={member.image} 
+                <Image
+                  src={member.image}
                   alt={member.name}
                   width={96}
                   height={96}

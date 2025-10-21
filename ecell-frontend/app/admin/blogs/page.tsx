@@ -54,10 +54,10 @@ export default function AdminBlogs() {
   return (
     <div className="p-8">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Blogs</h1>
+        <h1 className="text-3xl font-bold text-[#0f172a]">Blogs</h1>
         <Link
           href="/admin/blogs/new"
-          className="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors"
+          className="flex items-center gap-2 px-4 py-2 bg-primary text-[#0f172a] rounded-lg hover:bg-primary-light transition-colors"
         >
           <Plus size={20} /> New Blog
         </Link>
@@ -70,12 +70,16 @@ export default function AdminBlogs() {
           <table className="w-full">
             <thead className="bg-gray-50 border-b border-border">
               <tr>
-                <th className="px-6 py-3 text-left text-sm font-bold">Title</th>
-                <th className="px-6 py-3 text-left text-sm font-bold">
+                <th className="px-6 py-3 text-left text-sm font-bold text-[#0f172a]">
+                  Title
+                </th>
+                <th className="px-6 py-3 text-left text-sm font-bold text-[#0f172a]">
                   Author
                 </th>
-                <th className="px-6 py-3 text-left text-sm font-bold">Date</th>
-                <th className="px-6 py-3 text-left text-sm font-bold">
+                <th className="px-6 py-3 text-left text-sm font-bold text-[#0f172a]">
+                  Date
+                </th>
+                <th className="px-6 py-3 text-left text-sm font-bold text-[#0f172a]">
                   Actions
                 </th>
               </tr>
@@ -86,9 +90,11 @@ export default function AdminBlogs() {
                   key={blog._id}
                   className="border-b border-border hover:bg-gray-50"
                 >
-                  <td className="px-6 py-4">{blog.title}</td>
-                  <td className="px-6 py-4">{blog.author?.name}</td>
-                  <td className="px-6 py-4">
+                  <td className="px-6 py-4 text-[#0f172a]">{blog.title}</td>
+                  <td className="px-6 py-4 text-[#0f172a]">
+                    {blog.author?.name}
+                  </td>
+                  <td className="px-6 py-4 text-[#0f172a]">
                     {new Date(blog.createdAt).toLocaleDateString()}
                   </td>
                   <td className="px-6 py-4 flex gap-2">

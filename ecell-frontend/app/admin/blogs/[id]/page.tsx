@@ -4,6 +4,7 @@ import type React from "react";
 
 import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
+import FileUpload from "@/components/FileUpload";
 
 export default function EditBlog() {
   const router = useRouter();
@@ -13,6 +14,7 @@ export default function EditBlog() {
   const [formData, setFormData] = useState({
     title: "",
     content: "",
+    author: "",
     image: "",
     tags: "",
   });
@@ -32,6 +34,7 @@ export default function EditBlog() {
       setFormData({
         title: data.title,
         content: data.content,
+        author: data.author || "",
         image: data.image || "",
         tags: data.tags?.join(", ") || "",
       });
@@ -57,6 +60,21 @@ export default function EditBlog() {
 
     try {
       const token = localStorage.getItem("adminToken");
+
+      // Prepare the data
+      const blogData = {
+        title: formData.title,
+        content: formData.content,
+        author: formData.author,
+        image: formData.image || undefined,
+        tags: formData.tags
+          ? formData.tags
+              .split(",")
+              .map((tag) => tag.trim())
+              .filter((tag) => tag)
+          : [],
+      };
+
       const response = await fetch(
         `http://localhost:5000/api/blogs/${blogId}`,
         {
@@ -65,20 +83,25 @@ export default function EditBlog() {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
-          body: JSON.stringify({
-            ...formData,
-            tags: formData.tags.split(",").map((tag) => tag.trim()),
-          }),
+          body: JSON.stringify(blogData),
         }
       );
 
+      const data = await response.json();
+
       if (!response.ok) {
-        throw new Error("Failed to update blog");
+        // Show specific error message from server
+        throw new Error(data.message || "Failed to update blog");
       }
 
       router.push("/admin/blogs");
-    } catch {
-      setError("Error updating blog. Please try again.");
+    } catch (err) {
+      console.error("Error updating blog:", err);
+      const errorMessage =
+        err instanceof Error
+          ? err.message
+          : "Error updating blog. Please try again.";
+      setError(errorMessage);
     } finally {
       setSaving(false);
     }
@@ -125,13 +148,28 @@ export default function EditBlog() {
         </div>
 
         <div className="mb-6">
-          <label className="block text-sm font-bold mb-2">Image URL</label>
+          <label className="block text-sm font-bold mb-2">Author</label>
           <input
-            type="url"
-            name="image"
-            value={formData.image}
+            type="text"
+            name="author"
+            value={formData.author}
             onChange={handleChange}
+            placeholder="Author name"
             className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+            required
+          />
+        </div>
+
+        <div className="mb-6">
+          <FileUpload
+            accept="image/*"
+            maxSize={10}
+            onUploadComplete={(url) =>
+              setFormData((prev) => ({ ...prev, image: url }))
+            }
+            currentFile={formData.image}
+            label="Blog Cover Image (Optional)"
+            type="image"
           />
         </div>
 

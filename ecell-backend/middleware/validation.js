@@ -20,8 +20,14 @@ const blogValidation = [
         .isLength({ min: 10 }).withMessage('Content must be at least 10 characters'),
     body('author').trim().notEmpty().withMessage('Author is required')
         .isLength({ min: 2, max: 100 }).withMessage('Author name must be 2-100 characters'),
-    body('image').optional().isURL().withMessage('Image must be a valid URL'),
-    body('tags').optional().isArray().withMessage('Tags must be an array'),
+    body('image').optional({ checkFalsy: true }).isURL().withMessage('Image must be a valid URL'),
+    body('tags').optional().isArray().withMessage('Tags must be an array')
+        .custom((value) => {
+            if (value && !Array.isArray(value)) {
+                throw new Error('Tags must be an array');
+            }
+            return true;
+        }),
 ];
 
 // Event validation rules
@@ -46,6 +52,7 @@ const mediaValidation = [
         .isIn(['photo', 'video']).withMessage('Type must be either "photo" or "video"'),
     body('url').notEmpty().withMessage('URL is required')
         .isURL().withMessage('URL must be valid'),
+    body('thumbnail').optional({ checkFalsy: true }).isURL().withMessage('Thumbnail must be a valid URL'),
     body('category').optional().isString().withMessage('Category must be a string'),
 ];
 

@@ -1,69 +1,71 @@
-"use client"
+"use client";
 
-import { useEffect, useState } from "react"
-import Link from "next/link"
-import Image from "next/image"
-import { Search } from "lucide-react"
-import { useSocket } from "@/hooks/useSocket"
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { Search } from "lucide-react";
+import { useSocket } from "@/hooks/useSocket";
 
 type Blog = {
-  _id: string
-  title: string
-  content: string
-  image?: string
-  tags?: string[]
-  createdAt: string
-}
+  _id: string;
+  title: string;
+  content: string;
+  image?: string;
+  tags?: string[];
+  createdAt: string;
+};
 
 export default function Blogs() {
-  const [blogs, setBlogs] = useState<Blog[]>([])
-  const [searchTerm, setSearchTerm] = useState("")
-  const [loading, setLoading] = useState(true)
-  const socket = useSocket()
+  const [blogs, setBlogs] = useState<Blog[]>([]);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [loading, setLoading] = useState(true);
+  const socket = useSocket();
 
   useEffect(() => {
-    fetchBlogs()
-  }, [])
+    fetchBlogs();
+  }, []);
 
   useEffect(() => {
-    if (!socket) return
+    if (!socket) return;
 
     socket.on("blog-created", (newBlog) => {
-      setBlogs((prev) => [newBlog, ...prev])
-    })
+      setBlogs((prev) => [newBlog, ...prev]);
+    });
 
     socket.on("blog-updated", (updatedBlog) => {
-      setBlogs((prev) => prev.map((blog) => (blog._id === updatedBlog._id ? updatedBlog : blog)))
-    })
+      setBlogs((prev) =>
+        prev.map((blog) => (blog._id === updatedBlog._id ? updatedBlog : blog))
+      );
+    });
 
     socket.on("blog-deleted", (blogId) => {
-      setBlogs((prev) => prev.filter((blog) => blog._id !== blogId))
-    })
+      setBlogs((prev) => prev.filter((blog) => blog._id !== blogId));
+    });
 
     return () => {
-      socket.off("blog-created")
-      socket.off("blog-updated")
-      socket.off("blog-deleted")
-    }
-  }, [socket])
+      socket.off("blog-created");
+      socket.off("blog-updated");
+      socket.off("blog-deleted");
+    };
+  }, [socket]);
 
   const fetchBlogs = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/blogs")
-      const data = await response.json()
-      setBlogs(data)
+      const response = await fetch("http://localhost:5000/api/blogs");
+      const data = await response.json();
+      setBlogs(data);
     } catch (error) {
-      console.error("Error fetching blogs:", error)
+      console.error("Error fetching blogs:", error);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   const filteredBlogs = blogs.filter(
     (blog) =>
       blog.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      blog.content.toLowerCase().includes(searchTerm.toLowerCase()),
-  )
+      blog.content.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
     <div>
@@ -112,15 +114,6 @@ export default function Blogs() {
                     alt={blog.title}
                     width={800}
                     height={384}
-                    className="w-full h-48 object-cover"
-                    style={{ objectFit: "cover" }}
-                    priority={true}
-                  />
-                  <Image
-                    src={blog.image || "/placeholder.svg"}
-                    alt={blog.title}
-                    width={800}
-                    height={192}
                     className="w-full h-48 object-cover"
                     style={{ objectFit: "cover" }}
                     priority={true}

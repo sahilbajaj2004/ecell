@@ -1,12 +1,13 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import FileUpload from "@/components/FileUpload";
 
 export default function NewEvent() {
-  const router = useRouter()
+  const router = useRouter();
   const [formData, setFormData] = useState({
     title: "",
     description: "",
@@ -14,22 +15,24 @@ export default function NewEvent() {
     location: "",
     image: "",
     registrationLink: "",
-  })
-  const [loading, setLoading] = useState(false)
-  const [error, setError] = useState("")
+  });
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError("")
-    setLoading(true)
+    e.preventDefault();
+    setError("");
+    setLoading(true);
 
     try {
-      const token = localStorage.getItem("adminToken")
+      const token = localStorage.getItem("adminToken");
       const response = await fetch("http://localhost:5000/api/events", {
         method: "POST",
         headers: {
@@ -37,27 +40,34 @@ export default function NewEvent() {
           Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(formData),
-      })
+      });
 
       if (!response.ok) {
-        throw new Error("Failed to create event")
+        throw new Error("Failed to create event");
       }
 
-      router.push("/admin/events")
+      router.push("/admin/events");
     } catch (err) {
-      setError("Error creating event. Please try again.")
+      setError("Error creating event. Please try again.");
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
-  }
+  };
 
   return (
     <div className="p-8">
       <h1 className="text-3xl font-bold mb-8">Create New Event</h1>
 
-      {error && <div className="mb-4 p-4 bg-red-100 text-red-700 rounded-lg">{error}</div>}
+      {error && (
+        <div className="mb-4 p-4 bg-red-100 text-red-700 rounded-lg">
+          {error}
+        </div>
+      )}
 
-      <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow p-8 max-w-2xl">
+      <form
+        onSubmit={handleSubmit}
+        className="bg-white rounded-lg shadow p-8 max-w-2xl"
+      >
         <div className="mb-6">
           <label className="block text-sm font-bold mb-2">Title</label>
           <input
@@ -109,19 +119,22 @@ export default function NewEvent() {
         </div>
 
         <div className="mb-6">
-          <label className="block text-sm font-bold mb-2">Image URL</label>
-          <input
-            type="url"
-            name="image"
-            value={formData.image}
-            onChange={handleChange}
-            placeholder="https://example.com/image.jpg"
-            className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
+          <FileUpload
+            accept="image/*"
+            maxSize={10}
+            onUploadComplete={(url) =>
+              setFormData((prev) => ({ ...prev, image: url }))
+            }
+            currentFile={formData.image}
+            label="Event Cover Image (Optional)"
+            type="image"
           />
         </div>
 
         <div className="mb-6">
-          <label className="block text-sm font-bold mb-2">Registration Link</label>
+          <label className="block text-sm font-bold mb-2">
+            Registration Link
+          </label>
           <input
             type="url"
             name="registrationLink"
@@ -135,11 +148,11 @@ export default function NewEvent() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full py-2 bg-primary text-white font-bold rounded-lg hover:bg-primary-light transition-colors disabled:opacity-50"
+          className="w-full py-2 bg-primary text-[#0f172a] font-bold rounded-lg hover:bg-primary-light transition-colors disabled:opacity-50"
         >
           {loading ? "Creating..." : "Create Event"}
         </button>
       </form>
     </div>
-  )
+  );
 }

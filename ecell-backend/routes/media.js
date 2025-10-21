@@ -18,8 +18,8 @@ router.get('/', async (req, res) => {
 // Create media (admin only)
 router.post('/', adminAuth, mediaValidation, validate, async (req, res) => {
     try {
-        const { title, type, url, category } = req.body;
-        const media = new Media({ title, type, url, category });
+        const { title, type, url, thumbnail, category } = req.body;
+        const media = new Media({ title, type, url, thumbnail, category });
         await media.save();
         res.status(201).json(media);
     } catch (error) {
