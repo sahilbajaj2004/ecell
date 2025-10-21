@@ -8,7 +8,18 @@ import { ArrowLeft, Calendar, User } from "lucide-react"
 export default function BlogDetail() {
   const params = useParams()
   const blogId = params.id as string
-  const [blog, setBlog] = useState<any>(null)
+  interface Blog {
+    title: string;
+    image?: string;
+    createdAt: string;
+    author?: {
+      name: string;
+    };
+    content: string;
+    tags?: string[];
+  }
+  
+  const [blog, setBlog] = useState<Blog | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -83,7 +94,7 @@ export default function BlogDetail() {
       </section>
 
       {/* Related Blogs */}
-      <section className="py-12 md:py-16 bg-gray-50">
+      <section className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold mb-8">More Blogs</h2>
           <Link

@@ -1,5 +1,7 @@
 "use client"
 
+import Image from "next/image"
+
 export default function About() {
   return (
     <div>
@@ -47,16 +49,19 @@ export default function About() {
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
-              { name: "Founder & President", role: "Leadership" },
-              { name: "Vice President", role: "Operations" },
-              { name: "Event Manager", role: "Events" },
-              { name: "Content Lead", role: "Communications" },
+              { name: "Founder & President", role: "Leadership", image: "/team/founder.jpg" },
+              { name: "Vice President", role: "Operations", image: "/team/vp.jpg" },
+              { name: "Event Manager", role: "Events", image: "/team/event-manager.jpg" },
+              { name: "Content Lead", role: "Communications", image: "/team/content-lead.jpg" },
             ].map((member, index) => (
-              <div
-                key={index}
-                className="bg-white p-6 rounded-lg text-center shadow-md"
-              >
-                <div className="w-24 h-24 bg-primary rounded-full mx-auto mb-4"></div>
+              <div key={index} className="text-center">
+                <Image 
+                  src={member.image} 
+                  alt={member.name}
+                  width={96}
+                  height={96}
+                  className="w-24 h-24 rounded-full mx-auto mb-4 object-cover"
+                />
                 <h3 className="font-bold text-lg">{member.name}</h3>
                 <p className="text-muted text-sm">{member.role}</p>
               </div>

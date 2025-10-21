@@ -62,7 +62,9 @@ export default function AdminLogin() {
             </div>
           </div>
 
-          <h1 className="text-3xl font-bold text-center mb-2">Admin Login</h1>
+          <h1 className="text-3xl font-bold text-center mb-2 text-[#0f172a]">
+            Admin Login
+          </h1>
           <p className="text-center mb-8" style={{ color: "#6b7280" }}>
             Secure access to E-Cell admin panel
           </p>
@@ -73,7 +75,7 @@ export default function AdminLogin() {
             </div>
           )}
 
-          <form onSubmit={handleLogin} className="space-y-4">
+          <form onSubmit={handleLogin} className="space-y-4 text-[#0f172a]">
             <div>
               <label className="block text-sm font-medium mb-2">Email</label>
               <input
@@ -84,7 +86,7 @@ export default function AdminLogin() {
                 className="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2"
                 style={
                   {
-                    border: "1px solid #e5e7eb",
+                    border: "1px solid #0f172a",
                     "--tw-ring-color": "#3b82f6",
                   } as React.CSSProperties
                 }
@@ -92,7 +94,7 @@ export default function AdminLogin() {
               />
             </div>
 
-            <div>
+            <div className="">
               <label className="block text-sm font-medium mb-2">Password</label>
               <input
                 type="password"
@@ -102,7 +104,7 @@ export default function AdminLogin() {
                 className="w-full px-4 py-2 rounded-lg focus:outline-none focus:ring-2"
                 style={
                   {
-                    border: "1px solid #e5e7eb",
+                    border: "1px solid #0f172a",
                     "--tw-ring-color": "#3b82f6",
                   } as React.CSSProperties
                 }

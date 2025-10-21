@@ -1,11 +1,23 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Image from "next/image"
 import { useSocket } from "@/hooks/useSocket"
+import { X } from "lucide-react"
+
+interface Photo {
+  _id: string
+  title: string
+  type: string
+  url: string
+  category?: string
+  createdAt: string
+}
 
 export default function Photos() {
-  const [photos, setPhotos] = useState([])
+  const [photos, setPhotos] = useState<Photo[]>([])
   const [loading, setLoading] = useState(true)
+  const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null)
   const socket = useSocket()
 
   useEffect(() => {
@@ -63,16 +75,21 @@ export default function Photos() {
               {photos.map((photo) => (
                 <div
                   key={photo._id}
-                  className="relative overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-shadow group cursor-pointer"
+                  onClick={() => setSelectedPhoto(photo)}
+                  className="relative overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-shadow group cursor-pointer bg-gray-200"
                 >
-                  <img
-                    src={photo.url || "/placeholder.svg"}
-                    alt={photo.title}
-                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
+                  <div className="relative w-full h-64">
+                    <Image
+                      src={photo.url || "/placeholder.svg"}
+                      alt={photo.title || "Photo"}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      unoptimized
+                    />
+                  </div>
                   {photo.title && (
-                    <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-end">
-                      <p className="text-white p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent flex items-end">
+                      <p className="text-white p-4 font-medium">
                         {photo.title}
                       </p>
                     </div>
@@ -85,6 +102,39 @@ export default function Photos() {
           )}
         </div>
       </section>
+
+      {/* Lightbox Modal */}
+      {selectedPhoto && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4"
+          onClick={() => setSelectedPhoto(null)}
+        >
+          <button
+            onClick={() => setSelectedPhoto(null)}
+            className="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors"
+            aria-label="Close"
+          >
+            <X size={32} />
+          </button>
+          <div
+            className="relative max-w-6xl max-h-[90vh] w-full h-full"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <Image
+              src={selectedPhoto.url}
+              alt={selectedPhoto.title || "Photo"}
+              fill
+              className="object-contain"
+              unoptimized
+            />
+            {selectedPhoto.title && (
+              <div className="absolute bottom-0 left-0 right-0 bg-black/70 text-white p-4">
+                <h3 className="text-xl font-semibold">{selectedPhoto.title}</h3>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

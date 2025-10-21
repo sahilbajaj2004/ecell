@@ -1,48 +1,60 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Play } from "lucide-react"
+import { Play, X } from "lucide-react"
 import { useSocket } from "@/hooks/useSocket"
+import Image from "next/image"
+
+interface Video {
+  _id: string
+  url: string
+  thumbnail?: string
+  title?: string
+  type: string
+}
 
 export default function Videos() {
-  const [videos, setVideos] = useState([])
-  const [loading, setLoading] = useState(true)
   const socket = useSocket()
+  const [videos, setVideos] = useState<Video[]>([])
+  const [loading, setLoading] = useState(true)
+  const [selectedVideo, setSelectedVideo] = useState<Video | null>(null)
 
   useEffect(() => {
+    const fetchVideos = async () => {
+      try {
+        const response = await fetch("http://localhost:5000/api/media?type=video")
+        const data: Video[] = await response.json()
+        setVideos(data)
+      } catch (error) {
+        console.error("Error fetching videos:", error)
+      } finally {
+        setLoading(false)
+      }
+    }
     fetchVideos()
   }, [])
 
   useEffect(() => {
     if (!socket) return
 
-    socket.on("media-uploaded", (newMedia) => {
+    const handleUploaded = (newMedia: Video) => {
       if (newMedia.type === "video") {
         setVideos((prev) => [newMedia, ...prev])
       }
-    })
+    }
 
-    socket.on("media-deleted", (mediaId) => {
+    const handleDeleted = (mediaId: string) => {
       setVideos((prev) => prev.filter((video) => video._id !== mediaId))
-    })
+    }
+
+    socket.on("media-uploaded", handleUploaded)
+    socket.on("media-deleted", handleDeleted)
 
     return () => {
-      socket.off("media-uploaded")
-      socket.off("media-deleted")
+      socket.off("media-uploaded", handleUploaded)
+      socket.off("media-deleted", handleDeleted)
     }
   }, [socket])
-
-  const fetchVideos = async () => {
-    try {
-      const response = await fetch("http://localhost:5000/api/media?type=video")
-      const data = await response.json()
-      setVideos(data)
-    } catch (error) {
-      console.error("Error fetching videos:", error)
-    } finally {
-      setLoading(false)
-    }
-  }
 
   return (
     <div>
@@ -53,27 +65,22 @@ export default function Videos() {
           <p className="text-lg text-gray-100 text-balance">
             Watch highlights from our events and educational content.
           </p>
-        </div>
-      </section>
 
-      {/* Videos Grid */}
-      <section className="py-16 md:py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {loading ? (
-            <p className="text-center text-muted">Loading videos...</p>
+            <p className="text-center text-muted py-12">Loading...</p>
           ) : videos.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {videos.map((video) => (
-                <a
+                <button
                   key={video._id}
-                  href={video.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  onClick={() => setSelectedVideo(video)}
                   className="group relative overflow-hidden rounded-lg shadow-md hover:shadow-lg transition-shadow"
                 >
-                  <img
+                  <Image
                     src={video.thumbnail || "/placeholder.svg?height=300&width=400&query=video-thumbnail"}
-                    alt={video.title}
+                    alt={video.title || "Video thumbnail"}
+                    width={400}
+                    height={300}
                     className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center">
@@ -84,7 +91,7 @@ export default function Videos() {
                       <p className="text-white font-bold">{video.title}</p>
                     </div>
                   )}
-                </a>
+                </button>
               ))}
             </div>
           ) : (
@@ -92,6 +99,34 @@ export default function Videos() {
           )}
         </div>
       </section>
+
+      {/* Video Modal */}
+      {selectedVideo && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+          onClick={() => setSelectedVideo(null)}
+        >
+          <button
+            onClick={() => setSelectedVideo(null)}
+            className="absolute top-4 right-4 text-white hover:text-gray-300 z-10"
+            aria-label="Close"
+          >
+            <X className="w-8 h-8" />
+          </button>
+          <div
+            className="relative max-w-5xl w-full aspect-video"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <iframe
+              src={selectedVideo.url}
+              title={selectedVideo.title || "Video"}
+              className="w-full h-full rounded-lg"
+              allowFullScreen
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            />
+          </div>
+        </div>
+      )}
     </div>
   )
 }
