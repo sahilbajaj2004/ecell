@@ -17,10 +17,12 @@ export default function AdminDashboard() {
 
   const fetchStats = async () => {
     try {
+      const apiUrl =
+        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
       const [blogsRes, eventsRes, mediaRes] = await Promise.all([
-        fetch("http://localhost:5000/api/blogs"),
-        fetch("http://localhost:5000/api/events"),
-        fetch("http://localhost:5000/api/media"),
+        fetch(`${apiUrl}/blogs`),
+        fetch(`${apiUrl}/events`),
+        fetch(`${apiUrl}/media`),
       ]);
 
       const blogs = await blogsRes.json();

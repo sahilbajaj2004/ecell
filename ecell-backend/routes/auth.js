@@ -1,12 +1,23 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
+const rateLimit = require('express-rate-limit');
 const User = require('../models/User');
 const auth = require('../middleware/auth');
+const { registerValidation, loginValidation, validate } = require('../middleware/validation');
 
 const router = express.Router();
 
+// Rate limiter for auth routes
+const authLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 5, // Limit each IP to 5 requests per windowMs
+    message: 'Too many login attempts, please try again after 15 minutes',
+    standardHeaders: true,
+    legacyHeaders: false,
+});
+
 // Register - Disabled for security (only default admin can login)
-router.post('/register', async (req, res) => {
+router.post('/register', authLimiter, registerValidation, validate, async (req, res) => {
     try {
         // Check if registration is allowed (optional: use environment variable)
         const allowRegistration = process.env.ALLOW_REGISTRATION === 'true';
@@ -33,7 +44,7 @@ router.post('/register', async (req, res) => {
 });
 
 // Login
-router.post('/login', async (req, res) => {
+router.post('/login', authLimiter, loginValidation, validate, async (req, res) => {
     try {
         const { email, password } = req.body;
 

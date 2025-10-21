@@ -50,7 +50,9 @@ export default function Home() {
 
   const fetchUpcomingEvents = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/events");
+      const apiUrl =
+        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+      const response = await fetch(`${apiUrl}/events`);
       const data = await response.json();
       setEvents(data.slice(0, 3));
     } catch (error) {
@@ -81,7 +83,7 @@ export default function Home() {
               </Link>
               <Link
                 href="/about"
-                className="px-8 py-3 bg-white text-primary font-bold rounded-lg hover:bg-gray-100 transition-colors"
+                className="px-8 py-3 bg-white text-[#0f172a] font-bold rounded-lg hover:bg-gray-100 transition-colors"
               >
                 Learn More
               </Link>
@@ -96,7 +98,7 @@ export default function Home() {
           <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-balance">
             Why Join E-Cell?
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-[#0f172a]">
             {[
               {
                 icon: Lightbulb,
@@ -134,7 +136,7 @@ export default function Home() {
       </section>
 
       {/* Upcoming Events */}
-      <section className="py-16 md:py-24 bg-gray-50">
+      <section className="py-16 md:py-24 bg-gray-50 text-[#0f172a]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-balance">

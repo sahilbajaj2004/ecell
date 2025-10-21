@@ -6,7 +6,7 @@ const blogSchema = new mongoose.Schema({
     author: { type: String, required: true },
     image: { type: String },
     tags: [String],
-    createdAt: { type: Date, default: Date.now },
+    createdAt: { type: Date, default: Date.now, index: true },
     updatedAt: { type: Date, default: Date.now }
 });
 

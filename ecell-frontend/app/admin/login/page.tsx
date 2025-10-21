@@ -19,7 +19,9 @@ export default function AdminLogin() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/login", {
+      const apiUrl =
+        process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+      const response = await fetch(`${apiUrl}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
@@ -64,19 +66,6 @@ export default function AdminLogin() {
           <p className="text-center mb-8" style={{ color: "#6b7280" }}>
             Secure access to E-Cell admin panel
           </p>
-
-          {/* Default Credentials Info */}
-          <div className="mb-4 p-4 bg-blue-50 border border-blue-200 rounded-lg text-sm">
-            <p className="font-bold text-blue-900 mb-2">
-              🔐 Default Admin Credentials:
-            </p>
-            <p className="text-blue-800">
-              <strong>Email:</strong> admin@ecell.com
-            </p>
-            <p className="text-blue-800">
-              <strong>Password:</strong> ECell@Admin2025!
-            </p>
-          </div>
 
           {error && (
             <div className="mb-4 p-4 bg-red-100 text-red-700 rounded-lg text-sm">
@@ -138,8 +127,8 @@ export default function AdminLogin() {
           </form>
 
           <p className="text-center text-sm mt-6" style={{ color: "#6b7280" }}>
-            For security, registration is disabled. Use the default credentials
-            above.
+            For security, registration is disabled. Contact administrator for
+            credentials.
           </p>
         </div>
       </div>

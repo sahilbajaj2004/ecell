@@ -1,6 +1,7 @@
 const express = require('express');
 const Blog = require('../models/Blog');
-const auth = require('../middleware/auth');
+const adminAuth = require('../middleware/adminAuth');
+const { blogValidation, validate } = require('../middleware/validation');
 
 const router = express.Router();
 
@@ -26,7 +27,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // Create blog (admin only)
-router.post('/', auth, async (req, res) => {
+router.post('/', adminAuth, blogValidation, validate, async (req, res) => {
     try {
         const { title, content, author, image, tags } = req.body;
         const blog = new Blog({ title, content, author, image, tags });
@@ -38,7 +39,7 @@ router.post('/', auth, async (req, res) => {
 });
 
 // Update blog (admin only)
-router.put('/:id', auth, async (req, res) => {
+router.put('/:id', adminAuth, blogValidation, validate, async (req, res) => {
     try {
         const blog = await Blog.findByIdAndUpdate(req.params.id, req.body, { new: true });
         res.json(blog);
@@ -48,7 +49,7 @@ router.put('/:id', auth, async (req, res) => {
 });
 
 // Delete blog (admin only)
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', adminAuth, async (req, res) => {
     try {
         await Blog.findByIdAndDelete(req.params.id);
         res.json({ message: 'Blog deleted' });

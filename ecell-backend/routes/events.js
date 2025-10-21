@@ -1,6 +1,7 @@
 const express = require('express');
 const Event = require('../models/Event');
-const auth = require('../middleware/auth');
+const adminAuth = require('../middleware/adminAuth');
+const { eventValidation, validate } = require('../middleware/validation');
 
 const router = express.Router();
 
@@ -26,7 +27,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // Create event (admin only)
-router.post('/', auth, async (req, res) => {
+router.post('/', adminAuth, eventValidation, validate, async (req, res) => {
     try {
         const { title, description, date, location, image, registrationLink } = req.body;
         const event = new Event({ title, description, date, location, image, registrationLink });
@@ -38,7 +39,7 @@ router.post('/', auth, async (req, res) => {
 });
 
 // Update event (admin only)
-router.put('/:id', auth, async (req, res) => {
+router.put('/:id', adminAuth, eventValidation, validate, async (req, res) => {
     try {
         const event = await Event.findByIdAndUpdate(req.params.id, req.body, { new: true });
         res.json(event);
@@ -48,7 +49,7 @@ router.put('/:id', auth, async (req, res) => {
 });
 
 // Delete event (admin only)
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', adminAuth, async (req, res) => {
     try {
         await Event.findByIdAndDelete(req.params.id);
         res.json({ message: 'Event deleted' });

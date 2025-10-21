@@ -1,6 +1,7 @@
 const express = require('express');
 const Media = require('../models/Media');
-const auth = require('../middleware/auth');
+const adminAuth = require('../middleware/adminAuth');
+const { mediaValidation, validate } = require('../middleware/validation');
 
 const router = express.Router();
 
@@ -15,7 +16,7 @@ router.get('/', async (req, res) => {
 });
 
 // Create media (admin only)
-router.post('/', auth, async (req, res) => {
+router.post('/', adminAuth, mediaValidation, validate, async (req, res) => {
     try {
         const { title, type, url, category } = req.body;
         const media = new Media({ title, type, url, category });
@@ -27,7 +28,7 @@ router.post('/', auth, async (req, res) => {
 });
 
 // Delete media (admin only)
-router.delete('/:id', auth, async (req, res) => {
+router.delete('/:id', adminAuth, async (req, res) => {
     try {
         await Media.findByIdAndDelete(req.params.id);
         res.json({ message: 'Media deleted' });
